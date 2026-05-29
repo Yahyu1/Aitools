@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Toolbox 2026</title>
+<meta name="description" content="Advanced AI Toolbox Platform">
+<meta name="keywords" content="AI tools, SEO tools, AI platform">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#06b6d4">
+
+<meta property="og:title" content="AI Toolbox 2026">
+<meta property="og:description" content="Modern AI tools platform">
+<meta property="og:type" content="website">
+
+<meta http-equiv="Content-Security-Policy"
+content="default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';">
+
+<link rel="manifest" href="manifest.json">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+body{
+font-family:'Inter',sans-serif;
+}
+
+.glass{
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.75);
+}
+
+.dark .glass{
+background:rgba(15,23,42,0.8);
+}
+
+.tool-card{
+transition:all .3s ease;
+}
+
+.tool-card:hover{
+transform:translateY(-10px);
+}
+
+.gradient-text{
+background:linear-gradient(to right,#06b6d4,#8b5cf6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+</style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-all duration-300">
+
+<header class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800 glass">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl">
+AI
+</div>
+
+<div>
+<h1 class="font-bold text-lg">AI Toolbox 2026</h1>
+<p class="text-xs text-slate-500">Privacy First AI Platform</p>
+</div>
+</div>
+
+<nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+<a href="#tools" class="hover:text-cyan-500">Tools</a>
+<a href="#blog" class="hover:text-cyan-500">Blog</a>
+<a href="#pricing" class="hover:text-cyan-500">Pricing</a>
+<a href="#contact" class="hover:text-cyan-500">Contact</a>
+</nav>
+
+<div class="flex items-center gap-3">
+<button id="themeToggle" class="w-10 h-10 rounded-xl border border-slate-300 dark:border-slate-700">
+🌙
+</button>
+
+<button class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold">
+Launch App
+</button>
+</div>
+</div>
+</header>
+
+<section class="relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-cyan-100 to-purple-100 dark:from-slate-900 dark:to-slate-950"></div>
+
+<div class="relative max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
+
+<div>
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-100 dark:bg-slate-800 text-cyan-700 dark:text-cyan-300 text-sm mb-6">
+🚀 100+ AI Tools Included
+</div>
+
+<h2 class="text-5xl lg:text-7xl font-extrabold leading-tight mb-6">
+The Ultimate
+<span class="gradient-text">AI Toolbox</span>
+Platform
+</h2>
+
+<p class="text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+Advanced AI writing tools, SEO utilities, developer tools, image generators, social media generators, AI prompts, resume builders and more.
+</p>
+
+<div class="flex flex-wrap gap-4 mb-10">
+<button class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold shadow-xl hover:scale-105 transition">
+Start Free
+</button>
+
+<button class="px-8 py-4 rounded-2xl border border-slate-300 dark:border-slate-700 font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+Watch Demo
+</button>
+</div>
+
+<div class="grid grid-cols-3 gap-6">
+<div>
+<h3 class="text-3xl font-bold">50K+</h3>
+<p class="text-sm text-slate-500">Monthly Users</p>
+</div>
+
+<div>
+<h3 class="text-3xl font-bold">120+</h3>
+<p class="text-sm text-slate-500">AI Utilities</p>
+</div>
+
+<div>
+<h3 class="text-3xl font-bold">99.9%</h3>
+<p class="text-sm text-slate-500">Fast Loading</p>
+</div>
+</div>
+</div>
+
+<div class="relative">
+<div class="relative p-8 rounded-3xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800">
+
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold">AI Quick Assistant</h3>
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm">
+Online
+</span>
+</div>
+
+<textarea id="heroInput" rows="6" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 outline-none" placeholder="Ask AI anything..."></textarea>
+
+<button onclick="runAI()" class="w-full mt-4 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-lg">
+Generate Response
+</button>
+
+<div id="heroOutput" class="mt-6 p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 min-h-[150px]"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 mt-10">
+<div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg">
+
+<div class="grid md:grid-cols-3 gap-4">
+<input id="searchTools" type="text" placeholder="Search AI tools..." class="p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+
+<select id="categoryFilter" class="p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+<option value="all">All Categories</option>
+<option value="writing">Writing</option>
+<option value="seo">SEO</option>
+<option value="social">Social</option>
+<option value="developer">Developer</option>
+<option value="business">Business</option>
+</select>
+
+<button onclick="filterTools()" class="rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold">
+Search Tools
+</button>
+</div>
+</div>
+</section>
+
+<section id="tools" class="max-w-7xl mx-auto px-6 py-20">
+<div class="flex items-center justify-between mb-12">
+<div>
+<h2 class="text-4xl font-extrabold mb-3">Popular AI Tools</h2>
+<p class="text-slate-500 dark:text-slate-400">SEO optimized high-demand tools.</p>
+</div>
+</div>
+
+<div id="toolsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+</section>
+
+<section id="blog" class="max-w-7xl mx-auto px-6 py-24">
+<h2 class="text-5xl font-extrabold mb-14">Latest AI Guides</h2>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+<div class="overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg">
+<img loading="lazy" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200" class="h-56 w-full object-cover">
+<div class="p-6">
+<h3 class="text-2xl font-bold mb-4">Best AI Tools For Students</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-5">SEO optimized article template.</p>
+<button class="font-semibold text-cyan-600">Read More →</button>
+</div>
+</div>
+
+<div class="overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg">
+<img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200" class="h-56 w-full object-cover">
+<div class="p-6">
+<h3 class="text-2xl font-bold mb-4">How To Rank AI Websites</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-5">Traffic and SEO growth guide.</p>
+<button class="font-semibold text-purple-600">Read More →</button>
+</div>
+</div>
+
+<div class="overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg">
+<img loading="lazy" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200" class="h-56 w-full object-cover">
+<div class="p-6">
+<h3 class="text-2xl font-bold mb-4">AI Marketing Strategies</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-5">Content scaling strategies.</p>
+<button class="font-semibold text-pink-600">Read More →</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="my-10 flex justify-center px-6">
+<div class="w-full max-w-5xl h-32 rounded-3xl border border-dashed border-slate-400 flex items-center justify-center text-slate-500 bg-white dark:bg-slate-900">
+Google AdSense Banner Area
+</div>
+</div>
+
+<section id="pricing" class="py-24 bg-gradient-to-br from-cyan-50 to-purple-50 dark:from-slate-900 dark:to-slate-950 border-y border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-20">
+<h2 class="text-5xl font-extrabold mb-6">Simple Pricing</h2>
+<p class="text-slate-500 dark:text-slate-400 text-lg">Free forever plan + premium features.</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+<div class="p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg">
+<h3 class="text-2xl font-bold mb-4">Starter</h3>
+<div class="text-5xl font-extrabold mb-6">$0</div>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400 mb-8">
+<li>✓ Basic AI tools</li>
+<li>✓ SEO utilities</li>
+<li>✓ Prompt generators</li>
+<li>✓ Unlimited usage</li>
+</ul>
+<button class="w-full py-4 rounded-2xl border border-slate-300 dark:border-slate-700 font-semibold">
+Get Started
+</button>
+</div>
+
+<div class="p-10 rounded-3xl bg-gradient-to-br from-cyan-500 to-purple-600 text-white shadow-2xl scale-105">
+<div class="inline-flex px-4 py-2 rounded-full bg-white/20 text-sm mb-6">
+Most Popular
+</div>
+<h3 class="text-2xl font-bold mb-4">Pro</h3>
+<div class="text-5xl font-extrabold mb-6">$19</div>
+<ul class="space-y-4 opacity-90 mb-8">
+<li>✓ Premium AI tools</li>
+<li>✓ Resume builder</li>
+<li>✓ AI assistant</li>
+<li>✓ Export features</li>
+</ul>
+<button class="w-full py-4 rounded-2xl bg-white text-slate-900 font-bold">
+Upgrade Now
+</button>
+</div>
+
+<div class="p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg">
+<h3 class="text-2xl font-bold mb-4">Business</h3>
+<div class="text-5xl font-extrabold mb-6">$99</div>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400 mb-8">
+<li>✓ Team collaboration</li>
+<li>✓ API access</li>
+<li>✓ Analytics dashboard</li>
+<li>✓ White label tools</li>
+</ul>
+<button class="w-full py-4 rounded-2xl border border-slate-300 dark:border-slate-700 font-semibold">
+Contact Sales
+</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="contact" class="max-w-7xl mx-auto px-6 py-24">
+<div class="grid lg:grid-cols-2 gap-16 items-center">
+
+<div>
+<h2 class="text-5xl font-extrabold mb-6">Get In Touch</h2>
+<p class="text-lg text-slate-500 dark:text-slate-400 leading-relaxed mb-10">
+Contact us for partnerships and business inquiries.
+</p>
+</div>
+
+<form class="p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+<input type="text" placeholder="Your Name" class="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+<input type="email" placeholder="Your Email" class="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none">
+<textarea rows="6" placeholder="Your Message" class="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none"></textarea>
+<button class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-lg">
+Send Message
+</button>
+</form>
+
+</div>
+</section>
+
+<footer class="border-t border-slate-200 dark:border-slate-800 py-12">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid md:grid-cols-4 gap-10 mb-12">
+
+<div>
+<h3 class="text-2xl font-extrabold mb-4 gradient-text">AI Toolbox</h3>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+Modern AI tools platform.
+</p>
+</div>
+
+<div>
+<h4 class="font-bold mb-4">Product</h4>
+<ul class="space-y-3 text-slate-500 dark:text-slate-400">
+<li>AI Tools</li>
+<li>Pricing</li>
+<li>Features</li>
+</ul>
+</div>
+
+<div>
+<h4 class="font-bold mb-4">Resources</h4>
+<ul class="space-y-3 text-slate-500 dark:text-slate-400">
+<li>Blog</li>
+<li>Documentation</li>
+<li>SEO Guides</li>
+</ul>
+</div>
+
+<div>
+<h4 class="font-bold mb-4">Legal</h4>
+<ul class="space-y-3 text-slate-500 dark:text-slate-400">
+<li>Privacy Policy</li>
+<li>Terms</li>
+<li>Disclaimer</li>
+</ul>
+</div>
+
+</div>
+
+<div class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-slate-500 dark:text-slate-400">
+© 2026 AI Toolbox. All rights reserved.
+</p>
+
+<div class="flex items-center gap-4 text-xl">
+<i class="fab fa-twitter"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-github"></i>
+<i class="fab fa-linkedin"></i>
+</div>
+</div>
+</div>
+</footer>
+
+<div id="toolModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-6">
+<div class="w-full max-w-3xl rounded-3xl bg-white dark:bg-slate-900 p-8">
+<div class="flex justify-between items-center mb-6">
+<h2 id="modalTitle" class="text-3xl font-bold">Tool</h2>
+<button onclick="closeModal()" class="text-2xl">×</button>
+</div>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<script>
+const tools = [
+{
+title:'AI Resume Builder',
+category:'business',
+icon:'📄',
+desc:'Generate professional resumes instantly.'
+},
+{
+title:'SEO Meta Generator',
+category:'seo',
+icon:'📈',
+desc:'Create SEO titles and descriptions.'
+},
+{
+title:'YouTube Title Generator',
+category:'social',
+icon:'▶️',
+desc:'Generate viral YouTube titles.'
+},
+{
+title:'AI Email Writer',
+category:'writing',
+icon:'✉️',
+desc:'Write professional emails instantly.'
+},
+{
+title:'Code Explainer',
+category:'developer',
+icon:'💻',
+desc:'Understand complex code easily.'
+},
+{
+title:'AI Blog Writer',
+category:'writing',
+icon:'📝',
+desc:'Generate SEO optimized blog posts.'
+},
+{
+title:'Hashtag Generator',
+category:'social',
+icon:'#️⃣',
+desc:'Create trending hashtags.'
+},
+{
+title:'JSON Formatter',
+category:'developer',
+icon:'⚙️',
+desc:'Beautify and validate JSON.'
+}
+];
+
+function renderTools(filtered = tools){
+const grid=document.getElementById('toolsGrid');
+
+grid.innerHTML=filtered.map(tool=>`
+<div class="tool-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg hover:shadow-2xl cursor-pointer">
+<div class="text-5xl mb-5">${tool.icon}</div>
+<h3 class="text-2xl font-bold mb-3">${tool.title}</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">${tool.desc}</p>
+<button onclick="openTool('${tool.title}')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold">
+Open Tool
+</button>
+</div>
+`).join('');
+}
+
+renderTools();
+
+function filterTools(){
+const search=document.getElementById('searchTools').value.toLowerCase();
+const category=document.getElementById('categoryFilter').value;
+
+const filtered=tools.filter(tool=>{
+const matchesSearch=tool.title.toLowerCase().includes(search);
+const matchesCategory=category==='all'||tool.category===category;
+return matchesSearch&&matchesCategory;
+});
+
+renderTools(filtered);
+}
+
+function runAI(){
+const input=document.getElementById('heroInput').value;
+const output=document.getElementById('heroOutput');
+
+if(!input.trim()){
+output.innerHTML='Please enter a prompt.';
+return;
+}
+
+saveHistory(input);
+
+output.innerHTML=`
+<div class="space-y-4">
+<p><strong>AI Response:</strong></p>
+<p>This is a simulated AI response for: <strong>${input}</strong></p>
+<ul class="list-disc pl-5 space-y-2">
+<li>Generate SEO optimized content</li>
+<li>Create AI prompts</li>
+<li>Build marketing strategies</li>
+<li>Improve productivity workflows</li>
+</ul>
+<button onclick="downloadText('ai-response.txt', document.getElementById('heroOutput').innerText)" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+Download Response
+</button>
+</div>
+`;
+}
+
+function openModal(title,content){
+document.getElementById('toolModal').classList.remove('hidden');
+document.getElementById('toolModal').classList.add('flex');
+document.getElementById('modalTitle').innerText=title;
+document.getElementById('modalContent').innerHTML=content;
+}
+
+function closeModal(){
+document.getElementById('toolModal').classList.add('hidden');
+}
+
+function openTool(name){
+openModal(name,`
+<div class="space-y-4">
+<p>This is the <strong>${name}</strong> tool module.</p>
+<textarea rows="6" class="w-full p-4 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" placeholder="Use the tool here..."></textarea>
+<button class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold">
+Generate
+</button>
+</div>
+`);
+}
+
+function saveHistory(prompt){
+let history=JSON.parse(localStorage.getItem('aiHistory'))||[];
+history.push({
+prompt,
+date:new Date().toISOString()
+});
+localStorage.setItem('aiHistory',JSON.stringify(history));
+}
+
+function downloadText(filename,text){
+const element=document.createElement('a');
+element.setAttribute('href','data:text/plain;charset=utf-8,'+encodeURIComponent(text));
+element.setAttribute('download',filename);
+element.style.display='none';
+document.body.appendChild(element);
+element.click();
+document.body.removeChild(element);
+}
+
+function generateMeta(title){
+return {
+metaTitle:title+' | AI Toolbox',
+metaDescription:'Best AI tools and SEO resources.'
+};
+}
+
+function generateHashtags(topic){
+return ['#'+topic,'#AI','#Trending','#Marketing'];
+}
+
+function formatJSON(json){
+try{
+return JSON.stringify(JSON.parse(json),null,2);
+}catch{
+return 'Invalid JSON';
+}
+}
+
+function explainCode(code){
+return 'This code handles UI interaction and improves functionality.';
+}
+
+const themeToggle=document.getElementById('themeToggle');
+
+if(localStorage.getItem('theme')==='dark'){
+document.documentElement.classList.add('dark');
+}
+
+themeToggle.addEventListener('click',()=>{
+document.documentElement.classList.toggle('dark');
+
+if(document.documentElement.classList.contains('dark')){
+localStorage.setItem('theme','dark');
+}else{
+localStorage.setItem('theme','light');
+}
+});
+
+if('serviceWorker' in navigator){
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('service-worker.js');
+});
+}
+</script>
+
+</body>
+</html>
